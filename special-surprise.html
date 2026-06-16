@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Surprise 🎮</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      overflow:hidden;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(-45deg,#ff758c,#ff7eb3,#8e2de2,#4a00e0);
+      background-size:400% 400%;
+      animation:bgMove 8s infinite alternate;
+      position:relative;
+    }
+
+    @keyframes bgMove{
+      0%{background-position:0% 50%;}
+      100%{background-position:100% 50%;}
+    }
+
+    .container{
+      text-align:center;
+      z-index:2;
+      padding:20px;
+    }
+
+    h1{
+      font-size:42px;
+      margin-bottom:40px;
+      color:white;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.3);
+      animation:pop 2s infinite;
+    }
+
+    @keyframes pop{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+    }
+
+    button{
+      padding:15px 35px;
+      border:none;
+      border-radius:30px;
+      margin:15px;
+      font-size:22px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #yes{
+      background:#00e676;
+      color:#000;
+    }
+
+    #yes:hover{
+      transform:scale(1.15);
+    }
+
+    #no{
+      background:#ff1744;
+      color:white;
+      position:absolute;
+    }
+
+    .success{
+      display:none;
+      text-align:center;
+      color:white;
+      animation:fadeIn 1s ease-in-out;
+      z-index:2;
+      padding:20px;
+    }
+
+    .success h2{
+      font-size:60px;
+      animation:bounce 1s infinite;
+    }
+
+    .success p{
+      font-size:28px;
+      margin-top:20px;
+    }
+
+    @keyframes bounce{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-20px);}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    .heart{
+      position:absolute;
+      animation:float 6s linear infinite;
+      z-index:1;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh);
+        opacity:1;
+      }
+      to{
+        transform:translateY(-10vh);
+        opacity:0;
+      }
+    }
+
+    .music-controls{
+      display:none;
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+      padding:12px 18px;
+      border-radius:20px;
+      z-index:5;
+      color:white;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+      align-items:center;
+      gap:12px;
+    }
+
+    .music-controls button{
+      margin:0;
+      padding:10px 18px;
+      font-size:16px;
+      background:#ff4f81;
+      color:white;
+      border-radius:20px;
+    }
+
+    .music-controls input[type="range"]{
+      width:140px;
+      cursor:pointer;
+    }
+
+    .volume-text{
+      font-size:16px;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="main">
+    <h1>Hey Tripti, will you buy a PS5 for me? 🎮❤️</h1>
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div class="success" id="success">
+    <h2>🎉 THANK YOU 🎉</h2>
+    <p>You are the Best 💕</p>
+    <p>I knew you would say YES 😄</p>
+  </div>
+
+  <div class="music-controls" id="musicControls">
+    <button id="muteBtn">🔊 Mute</button>
+    <span class="volume-text">Volume</span>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="romantic-song.mp3.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const bgMusic = document.getElementById("bgMusic");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const muteBtn = document.getElementById("muteBtn");
+    const musicControls = document.getElementById("musicControls");
+
+    let lastVolume = 0.5;
+    bgMusic.volume = 0.5;
+
+    noBtn.addEventListener("mouseover", () => {
+      let x = Math.random() * (window.innerWidth - 120);
+      let y = Math.random() * (window.innerHeight - 80);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.getElementById("main").style.display = "none";
+      document.getElementById("success").style.display = "block";
+      musicControls.style.display = "flex";
+
+      bgMusic.play().catch(error => {
+        console.log("Music play failed:", error);
+      });
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      bgMusic.volume = volumeSlider.value;
+
+      if (bgMusic.volume > 0) {
+        lastVolume = bgMusic.volume;
+        muteBtn.textContent = "🔊 Mute";
+      } else {
+        muteBtn.textContent = "🔇 Unmute";
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      if (bgMusic.volume > 0) {
+        lastVolume = bgMusic.volume;
+        bgMusic.volume = 0;
+        volumeSlider.value = 0;
+        muteBtn.textContent = "🔇 Unmute";
+      } else {
+        bgMusic.volume = lastVolume || 0.5;
+        volumeSlider.value = bgMusic.volume;
+        muteBtn.textContent = "🔊 Mute";
+      }
+    });
+
+    function createHeart(){
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
